@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>T CLOTH — Premium Fashion Store</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Barlow:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- CURSOR -->
+  <div id="cursor" class="cursor"></div>
+  <div id="cursorDot" class="cursor-dot"></div>
+
+  <!-- FLOATING SHAPES -->
+  <div class="floating-shapes">
+    <div class="shape s1"></div>
+    <div class="shape s2"></div>
+    <div class="shape s3"></div>
+  </div>
+
+  <!-- ===== NAVBAR ===== -->
+  <nav class="navbar" id="navbar">
+    <div class="navbar-container">
+
+      <!-- Hamburger -->
+      <button id="hamburger" class="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+
+      <!-- Logo -->
+      <div class="navbar-logo" onclick="scrollToTop()">
+        <h1>T CLOTH</h1>
+      </div>
+
+      <!-- Desktop Nav Links -->
+      <div class="nav-menu" id="navMenu">
+        <a href="#home" class="nav-link active">HOME</a>
+        <a href="#collection" class="nav-link">COLLECTION</a>
+        <a href="#trending" class="nav-link">TRENDING</a>
+        <a href="#about" class="nav-link">ABOUT</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+      </div>
+
+      <!-- Actions -->
+      <div class="navbar-actions">
+        <button id="searchToggleBtn" class="action-btn" title="Search" aria-label="Search">🔍</button>
+        <button id="wishlistNavBtn" class="action-btn" title="Wishlist" aria-label="Wishlist">
+          ♡ <span id="wishlistCount" class="action-badge">0</span>
+        </button>
+        <button id="cartBtn" class="action-btn cart-btn" title="Cart" aria-label="Cart">
+          🛒 <span id="cartCount" class="action-badge">0</span>
+        </button>
+        <button id="accountBtn" class="action-btn" title="Account" aria-label="Account">👤</button>
+      </div>
+    </div>
+
+    <!-- T SHOP style search — visible on desktop inside navbar area -->
+    <div class="search-bar-wrap" id="searchBarWrap">
+      <div class="search-bar-inner">
+        <input type="text" id="searchInput" class="search-input" placeholder="Search clothing, styles, categories...">
+        <button class="search-submit-btn" onclick="performSearch()">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+            <circle cx="11" cy="11" r="8" />
+            <path d="m21 21-4.35-4.35" />
+          </svg>
+        </button>
+        <button class="search-close-btn" id="searchCloseBtn">✕</button>
+      </div>
+    </div>
+
+    <!-- Mobile full-width search bar (always visible on mobile) -->
+    <div class="mobile-search-bar" id="mobileSearchBar">
+      <input type="text" id="mobileSearchInput" placeholder="Search products...">
+      <button onclick="performMobileSearch()">🔍</button>
+    </div>
+
+    <!-- Category bar -->
+    <div class="cat-bar">
+      <div class="cat-bar-inner">
+        <button onclick="filterProducts('all')" class="cat-btn active" data-category="all">All</button>
+        <button onclick="filterProducts('mens')" class="cat-btn" data-category="mens">👔 Men's</button>
+        <button onclick="filterProducts('womens')" class="cat-btn" data-category="womens">👗 Women's</button>
+        <button onclick="filterProducts('accessories')" class="cat-btn" data-category="accessories">👜
+          Accessories</button>
+        <button onclick="filterProducts('sale')" class="cat-btn" data-category="sale">🔥 Sale</button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ACCOUNT DROPDOWN -->
+  <div class="account-dropdown" id="accountDropdown">
+    <div id="guestDropdown">
+      <div class="dropdown-header">
+        <p class="drop-welcome">Welcome to T CLOTH 👋</p>
+        <p class="drop-sub">Sign in to start shopping</p>
+      </div>
+      <button class="drop-btn primary-drop" onclick="openModal('loginModal'); closeDropdown()">🔑 Sign In</button>
+      <button class="drop-btn" onclick="openModal('signupModal'); closeDropdown()">✨ Create Account</button>
+    </div>
+    <div id="userDropdown" style="display:none">
+      <div class="user-drop-card">
+        <div class="user-drop-avatar" id="dropAvatar">T</div>
+        <div>
+          <p class="user-drop-name" id="dropName">User</p>
+          <p class="user-drop-email" id="dropEmail"></p>
+        </div>
+      </div>
+      <hr class="drop-divider">
+      <button class="drop-btn" onclick="openWishlistPage(); closeDropdown()">❤️ My Wishlist</button>
+      <button class="drop-btn" onclick="openOrdersPage(); closeDropdown()">📦 My Orders</button>
+      <hr class="drop-divider">
+      <button class="drop-btn danger-drop" onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <!-- MOBILE MENU OVERLAY -->
+  <div class="mobile-overlay" id="mobileOverlay" onclick="closeMobileMenu()"></div>
+  <div class="mobile-menu" id="mobileMenu">
+    <div class="mobile-menu-inner">
+      <button class="mobile-close-btn" onclick="closeMobileMenu()">✕</button>
+      <div class="mobile-logo">T CLOTH</div>
+      <nav class="mobile-nav-links">
+        <a href="#home" onclick="closeMobileMenu()">🏠 Home</a>
+        <a href="#collection" onclick="closeMobileMenu()">👔 Collection</a>
+        <a href="#trending" onclick="closeMobileMenu()">🔥 Trending</a>
+        <a href="#about" onclick="closeMobileMenu()">ℹ️ About</a>
+        <a href="#contact" onclick="closeMobileMenu()">📞 Contact</a>
+      </nav>
+      <div class="mobile-menu-auth" id="mobileMenuAuth">
+        <button class="cta-btn primary" onclick="openModal('loginModal'); closeMobileMenu()">Sign In</button>
+        <button class="cta-btn secondary" onclick="openModal('signupModal'); closeMobileMenu()">Sign Up</button>
+      </div>
+      <div class="mobile-menu-user" id="mobileMenuUser" style="display:none">
+        <p class="mobile-user-greeting" id="mobileGreeting">Hi, User!</p>
+        <button class="cta-btn secondary" onclick="logout()">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== HERO ===== -->
+  <section id="home" class="hero">
+    <div class="hero-content" data-aos="fade-right">
+      <span class="hero-tag">New Collection 2024</span>
+      <h2 class="hero-title">ELEVATE<br><em>YOUR</em><br>STYLE</h2>
+      <p class="hero-subtitle">Discover premium fashion that defines your personality and elevates your wardrobe</p>
+      <div class="hero-btns">
+        <button class="cta-btn primary"
+          onclick="document.getElementById('collection').scrollIntoView({behavior:'smooth'})">SHOP NOW</button>
+        <button class="cta-btn secondary"
+          onclick="document.getElementById('trending').scrollIntoView({behavior:'smooth'})">TRENDING ↓</button>
+      </div>
+      <div class="hero-stats">
+        <div class="hstat"><strong>50K+</strong><span>Customers</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>1000+</strong><span>Products</span></div>
+        <div class="hstat-div"></div>
+        <div class="hstat"><strong>100+</strong><span>Brands</span></div>
+      </div>
+    </div>
+    <div class="hero-image-wrapper" data-aos="fade-left">
+      <div class="hero-img-glow"></div>
+      <img
+        src="https://www.gentlemansguru.com/wp-content/uploads/2023/07/Mens-Dark-Grey-Plaid-Suit-Groom-Wedding-Attire-from-Gentlemansguru.com_.jpg"
+        alt="Fashion Model" class="hero-image"
+        onerror="this.src='https://via.placeholder.com/500x600/1a1f3a/ff006e?text=T+CLOTH'">
+      <div class="hero-badge">
+        <span>50%</span>
+        <small>OFF SALE</small>
+      </div>
+    </div>
+  </section>
+
+  <!-- PROMO STRIP -->
+  <div class="promo-strip">
+    <div class="promo-track">
+      <span>🚚 Fast WhatsApp Orders</span><span class="sep">•</span>
+      <span>✅ Premium Quality</span><span class="sep">•</span>
+      <span>🔒 Secure Shopping</span><span class="sep">•</span>
+      <span>💬 24/7 WhatsApp Support</span><span class="sep">•</span>
+      <span>🚚 Fast WhatsApp Orders</span><span class="sep">•</span>
+      <span>✅ Premium Quality</span><span class="sep">•</span>
+      <span>🔒 Secure Shopping</span><span class="sep">•</span>
+      <span>💬 24/7 WhatsApp Support</span>
+    </div>
+  </div>
+
+  <!-- ===== FEATURED COLLECTION ===== -->
+  <section id="collection" class="featured-section">
+    <div class="section-header" data-aos="fade-up">
+      <h2>FEATURED <em>COLLECTION</em></h2>
+      <p>Handpicked styles for the modern wardrobe</p>
+      <div class="section-line"></div>
+    </div>
+    <!-- Jumia-style horizontal scroll shelf -->
+    <div class="products-shelf" id="featuredGrid"></div>
+  </section>
+
+  <!-- ===== CATEGORIES ===== -->
+  <section class="categories-section">
+    <div class="section-header" data-aos="fade-up">
+      <h2>SHOP BY <em>CATEGORY</em></h2>
+      <div class="section-line"></div>
+    </div>
+    <div class="category-grid">
+      <div class="category-card" data-aos="fade-up"
+        onclick="filterProducts('mens'); document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+        <img src="https://wwd.com/wp-content/uploads/2023/06/look001-1.jpg" alt="Men's"
+          onerror="this.src='https://via.placeholder.com/400x500/1a1f3a/ff006e?text=MEN'">
+        <div class="cat-overlay">
+          <h3>MEN'S</h3>
+          <p>Explore collection →</p>
+        </div>
+      </div>
+      <div class="category-card" data-aos="fade-up"
+        onclick="filterProducts('womens'); document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+        <img
+          src="https://cdn.shopify.com/s/files/1/0293/9277/files/05-20-24_S1_14_FND7039_Red_KS_DO_13-17-45_77887_CM_SL_a6296d9b-88c2-4400-ac05-0a1d379a6f6b.jpg?v=1732921775&width=1200&height=1796&crop=center"
+          alt="Women's" onerror="this.src='https://via.placeholder.com/400x500/1a1f3a/ff006e?text=WOMEN'">
+        <div class="cat-overlay">
+          <h3>WOMEN'S</h3>
+          <p>Explore collection →</p>
+        </div>
+      </div>
+      <div class="category-card" data-aos="fade-up"
+        onclick="filterProducts('accessories'); document.getElementById('trending').scrollIntoView({behavior:'smooth'})">
+        <img
+          src="https://www.theviviennefiles.com/wp-content/uploads/2020/07/3.-accessories-for-a-travel-capsule-wardrobe-July-23-2020.jpg"
+          alt="Accessories" onerror="this.src='https://via.placeholder.com/400x500/1a1f3a/ff006e?text=ACCESSORIES'">
+        <div class="cat-overlay">
+          <h3>ACCESSORIES</h3>
+          <p>Explore collection →</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SALE BANNER -->
+  <div class="sale-banner" data-aos="fade-up">
+    <div class="sale-content">
+      <h2>⚡ MEGA SALE</h2>
+      <p>Up to 50% OFF on selected items — Limited time only!</p>
+      <button class="cta-btn primary"
+        onclick="filterProducts('sale'); document.getElementById('trending').scrollIntoView({behavior:'smooth'})">SHOP
+        SALE NOW</button>
+    </div>
+  </div>
+
+  <!-- ===== TRENDING ===== -->
+  <section id="trending" class="trending-section">
+    <div class="section-header" data-aos="fade-up">
+      <h2>TRENDING <em>NOW</em></h2>
+      <p>The hottest styles everyone's talking about</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="page-bar">
+      <h3 id="trendingTitle">All Products</h3>
+      <div class="sort-wrap">
+        <label>Sort:</label>
+        <select id="sortSelect" onchange="sortProducts()">
+          <option value="default">Default</option>
+          <option value="price-low">Price: Low → High</option>
+          <option value="price-high">Price: High → Low</option>
+          <option value="rating">Top Rated</option>
+        </select>
+      </div>
+    </div>
+    <!-- Jumia-style horizontal scroll shelf -->
+    <div class="products-shelf" id="trendingGrid"></div>
+  </section>
+
+  <!-- ===== ABOUT ===== -->
+  <section id="about" class="about-section">
+    <div class="about-content" data-aos="fade-right">
+      <h2>ABOUT <em>T CLOTH</em></h2>
+      <p>We believe fashion is a form of self-expression. At T CLOTH, we curate the finest collection of premium
+        clothing and accessories to help you express your unique style. From casual wear to statement pieces, we have
+        everything you need to elevate your wardrobe.</p>
+      <div class="about-stats">
+        <div class="stat" data-aos="zoom-in">
+          <h3>50K+</h3>
+          <p>Happy Customers</p>
+        </div>
+        <div class="stat" data-aos="zoom-in">
+          <h3>1000+</h3>
+          <p>Products</p>
+        </div>
+        <div class="stat" data-aos="zoom-in">
+          <h3>100+</h3>
+          <p>Brands</p>
+        </div>
+        <div class="stat" data-aos="zoom-in">
+          <h3>24/7</h3>
+          <p>Support</p>
+        </div>
+      </div>
+    </div>
+    <div class="about-image" data-aos="fade-left">
+      <img
+        src="https://m.media-amazon.com/images/I/A13usaonutL._CLa%7C2140%2C2000%7C51Qv9jCrQ2L.png%7C0%2C0%2C2140%2C2000%2B0.0%2C0.0%2C2140.0%2C2000.0_AC_SX385_.png"
+        alt="About T CLOTH" onerror="this.src='https://via.placeholder.com/500x600/1a1f3a/ff006e?text=T+CLOTH'">
+    </div>
+  </section>
+
+  <!-- ===== CONTACT ===== -->
+  <section id="contact" class="contact-section">
+    <div class="section-header" data-aos="fade-up">
+      <h2>GET IN <em>TOUCH</em></h2>
+      <p>We'd love to hear from you</p>
+      <div class="section-line"></div>
+    </div>
+    <div class="contact-container">
+      <form id="contactForm" class="contact-form" data-aos="fade-right">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message" rows="5" required></textarea>
+        <button type="submit" class="cta-btn primary">SEND MESSAGE</button>
+      </form>
+      <div class="contact-info" data-aos="fade-left">
+        <div class="info-item">
+          <h4>📍 Address</h4>
+          <p>123 Fashion Street, Style City</p>
+        </div>
+        <div class="info-item">
+          <h4>📱 WhatsApp</h4>
+          <p><a href="https://wa.me/2348053950665" target="_blank">+234 805 395 0665</a></p>
+        </div>
+        <div class="info-item">
+          <h4>📧 Email</h4>
+          <p>hello@tcloth.com</p>
+        </div>
+        <div class="info-item">
+          <h4>🕐 Hours</h4>
+          <p>Mon–Fri: 9AM–6PM<br>Sat–Sun: 10AM–4PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NEWSLETTER -->
+  <section class="newsletter-section" data-aos="fade-up">
+    <div class="newsletter-content">
+      <h2>STAY <em>UPDATED</em></h2>
+      <p>Subscribe for exclusive deals and new arrivals</p>
+      <form id="newsletterForm" class="newsletter-form">
+        <input type="email" placeholder="Enter your email address" required>
+        <button type="submit" class="cta-btn primary">SUBSCRIBE</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- ===== FOOTER ===== -->
+  <footer class="footer">
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4>T CLOTH</h4>
+        <p>Premium fashion for the modern lifestyle. Order via WhatsApp for fast, personal service.</p>
+        <a href="https://wa.me/2348053950665" target="_blank" class="wa-footer-btn">
+          💬 Chat on WhatsApp
+        </a>
+      </div>
+      <div class="footer-section">
+        <h4>QUICK LINKS</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#trending">Trending</a></li>
+          <li><a href="#about">About</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>CUSTOMER SERVICE</h4>
+        <ul>
+          <li><a onclick="openFooterModal('shipping')">Shipping Info</a></li>
+          <li><a onclick="openFooterModal('returns')">Returns</a></li>
+          <li><a onclick="openFooterModal('faq')">FAQ</a></li>
+          <li><a onclick="openFooterModal('contact')">Contact Us</a></li>
+        </ul>
+      </div>
+      <div class="footer-section">
+        <h4>FOLLOW US</h4>
+        <div class="social-links">
+          <a href="#" class="social-link">Facebook</a>
+          <a href="#" class="social-link">Instagram</a>
+          <a href="#" class="social-link">Twitter</a>
+          <a href="#" class="social-link">TikTok</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2024 T CLOTH. All rights reserved. Made with ❤️ in Nigeria</p>
+    </div>
+  </footer>
+
+  <!-- ===== WHATSAPP FLOAT ===== -->
+  <a class="wa-float" href="https://wa.me/2348053950665" target="_blank" title="Chat on WhatsApp">
+    <svg width="26" height="26" viewBox="0 0 24 24" fill="white">
+      <path
+        d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+    </svg>
+  </a>
+
+  <!-- BACK TO TOP -->
+  <button class="back-to-top" id="backToTop" onclick="window.scrollTo({top:0,behavior:'smooth'})">↑</button>
+
+  <!-- ===== CART SIDEBAR ===== -->
+  <div id="cartOverlay" class="cart-overlay" onclick="closeCart()"></div>
+  <div id="cartSidebar" class="cart-sidebar">
+    <div class="cart-header">
+      <h3>YOUR CART</h3>
+      <button onclick="closeCart()" class="cart-close-btn">✕</button>
+    </div>
+    <div id="cartItemsContainer" class="cart-items-container"></div>
+    <div class="cart-footer">
+      <div class="cart-total-row"><span>TOTAL:</span><span id="cartTotalDisplay">$0.00</span></div>
+      <button class="cta-btn primary full-w" onclick="checkoutWhatsApp()">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+          <path
+            d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z" />
+        </svg>
+        ORDER VIA WHATSAPP
+      </button>
+    </div>
+  </div>
+
+  <!-- ===== PRODUCT MODAL ===== -->
+  <div id="modalBackdrop" class="modal-backdrop" onclick="closeProductModal()"></div>
+  <div id="productModal" class="product-modal">
+    <button class="modal-close-btn" onclick="closeProductModal()">✕</button>
+    <div class="modal-content">
+      <div class="modal-img-section">
+        <img id="modalImage" src="" alt="Product"
+          onerror="this.src='https://via.placeholder.com/400x400/1a1f3a/ff006e?text=T+CLOTH'">
+        <div class="modal-badge" id="modalBadge"></div>
+      </div>
+      <div class="modal-info-section">
+        <p class="modal-category" id="modalCategory"></p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-rating">
+          <span class="stars" id="modalStars">★★★★★</span>
+          <span id="modalReviews"></span>
+        </div>
+        <div class="modal-price">
+          <span class="modal-current-price" id="modalPrice"></span>
+          <span class="modal-original-price" id="modalOriginalPrice"></span>
+          <span class="modal-discount" id="modalDiscount"></span>
+        </div>
+        <p class="modal-description" id="modalDescription"></p>
+        <div class="modal-controls">
+          <div class="size-control">
+            <label>Size:</label>
+            <select id="sizeSelect">
+              <option value="XS">XS</option>
+              <option value="S">S</option>
+              <option value="M" selected>M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="XXL">XXL</option>
+            </select>
+          </div>
+          <div class="qty-control">
+            <button class="qty-btn" id="qtyMinus">−</button>
+            <input type="number" id="quantityInput" value="1" min="1" max="10">
+            <button class="qty-btn" id="qtyPlus">+</button>
+          </div>
+        </div>
+        <div class="modal-actions">
+          <button class="cta-btn primary" id="orderWaBtn">
+            💬 ORDER VIA WHATSAPP
+          </button>
+          <button class="cta-btn secondary" id="addToCartBtn">🛒 ADD TO CART</button>
+          <button class="fav-btn" id="saveFavBtn">♡ SAVE</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== LOGIN MODAL ===== -->
+  <div class="modal-overlay" id="loginModal" onclick="closeModalOutside(event,'loginModal')">
+    <div class="auth-modal-box">
+      <button class="auth-close" onclick="closeModal('loginModal')">✕</button>
+      <div class="auth-logo">T</div>
+      <h2 class="auth-title">Welcome <em>Back</em></h2>
+      <p class="auth-sub">Sign in to your T CLOTH account</p>
+      <form onsubmit="handleLogin(event)">
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="loginEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="loginPassword" placeholder="••••••••" required>
+            <button type="button" class="show-pass" onclick="togglePass('loginPassword', this)">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="cta-btn primary full-w">SIGN IN</button>
+      </form>
+      <p class="auth-switch">No account? <a onclick="switchModal('loginModal','signupModal')">Create one →</a></p>
+    </div>
+  </div>
+
+  <!-- ===== SIGNUP MODAL ===== -->
+  <div class="modal-overlay" id="signupModal" onclick="closeModalOutside(event,'signupModal')">
+    <div class="auth-modal-box">
+      <button class="auth-close" onclick="closeModal('signupModal')">✕</button>
+      <div class="auth-logo">T</div>
+      <h2 class="auth-title">Join <em>T CLOTH</em></h2>
+      <p class="auth-sub">Create your fashion account</p>
+      <form onsubmit="handleSignup(event)">
+        <div class="auth-field">
+          <label>Full Name</label>
+          <input type="text" id="signupName" placeholder="Your full name" required>
+        </div>
+        <div class="auth-field">
+          <label>Email Address</label>
+          <input type="email" id="signupEmail" placeholder="your@email.com" required>
+        </div>
+        <div class="auth-field">
+          <label>Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="signupPassword" placeholder="Min. 6 characters" required
+              oninput="checkStrength(this.value)">
+            <button type="button" class="show-pass" onclick="togglePass('signupPassword', this)">👁</button>
+          </div>
+          <div class="pw-strength-bar" id="pwStrength"></div>
+        </div>
+        <div class="auth-field">
+          <label>Confirm Password</label>
+          <div class="pass-wrap">
+            <input type="password" id="signupConfirm" placeholder="Repeat password" required>
+            <button type="button" class="show-pass" onclick="togglePass('signupConfirm', this)">👁</button>
+          </div>
+        </div>
+        <button type="submit" class="cta-btn primary full-w">CREATE ACCOUNT</button>
+      </form>
+      <p class="auth-switch">Have an account? <a onclick="switchModal('signupModal','loginModal')">Sign in →</a></p>
+    </div>
+  </div>
+
+  <!-- ===== AUTH REQUIRED MODAL ===== -->
+  <div class="modal-overlay" id="authRequiredModal" onclick="closeModalOutside(event,'authRequiredModal')">
+    <div class="auth-modal-box auth-required-box">
+      <button class="auth-close" onclick="closeModal('authRequiredModal')">✕</button>
+      <div class="auth-required-icon">🔒</div>
+      <h2 class="auth-title">Login Required</h2>
+      <p class="auth-sub">You need to sign in or create an account before placing an order via WhatsApp.</p>
+      <div class="auth-required-btns">
+        <button class="cta-btn primary full-w" onclick="closeModal('authRequiredModal'); openModal('loginModal')">🔑
+          SIGN IN</button>
+        <button class="cta-btn secondary full-w" onclick="closeModal('authRequiredModal'); openModal('signupModal')">✨
+          CREATE ACCOUNT</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== FOOTER MODAL ===== -->
+  <div class="modal-overlay" id="footerModal" onclick="closeModalOutside(event,'footerModal')">
+    <div class="footer-modal-box">
+      <button class="auth-close" onclick="closeModal('footerModal')">✕</button>
+      <div id="footerModalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== WISHLIST PAGE ===== -->
+  <div class="fullpage-overlay" id="wishlistPage" style="display:none">
+    <div class="fullpage-inner">
+      <button class="fullpage-close" onclick="closeFullPage('wishlistPage')">✕ Close</button>
+      <h2 class="fullpage-title">My <em>Wishlist</em></h2>
+      <div class="products-shelf" id="wishlistGrid"></div>
+    </div>
+  </div>
+
+  <!-- ===== ORDERS PAGE ===== -->
+  <div class="fullpage-overlay" id="ordersPage" style="display:none">
+    <div class="fullpage-inner">
+      <button class="fullpage-close" onclick="closeFullPage('ordersPage')">✕ Close</button>
+      <h2 class="fullpage-title">My <em>Orders</em></h2>
+      <div id="ordersList" class="orders-list"></div>
+    </div>
+  </div>
+
+  <!-- TOAST -->
+  <div id="toastContainer" class="toast-container"></div>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
